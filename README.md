@@ -81,13 +81,8 @@ Use `npx expo install <package>` to add libraries, so versions match this Expo r
 
 ## Expo project and builds
 
-The app belongs to the Expo project `@sumeet-group-of-companies/vibesettingz` (`owner` and `slug` in
-`app.json`). One step is left to finish the link, and it needs someone signed in to that Expo
-organisation:
-
-```bash
-npx eas-cli@latest init      # finds the existing project and writes its ID into app.json
-```
+The app is linked to the Expo project `@sumeet-group-of-companies/vibesettingz`: `owner`, `slug` and the
+project's ID (`extra.eas.projectId`) are in `app.json`.
 
 Builds are made in Expo's cloud, so no Mac is needed for iOS. `eas.json` has two kinds:
 
