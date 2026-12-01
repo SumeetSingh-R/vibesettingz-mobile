@@ -2,10 +2,12 @@ import { NativeTabs } from 'expo-router/native-tabs';
 
 import { Colors } from '@/constants/theme';
 import { useT } from '@/lib/i18n';
+import { useInbox } from '@/lib/inbox';
 
 /** The five places a member moves between, in the phone's own tab bar. */
 export default function AppTabs() {
   const t = useT();
+  const { unread } = useInbox();
   return (
     <NativeTabs backgroundColor={Colors.surface} tintColor={Colors.accent}>
       <NativeTabs.Trigger name="today">
@@ -19,6 +21,7 @@ export default function AppTabs() {
       <NativeTabs.Trigger name="chats">
         <NativeTabs.Trigger.Label>{t('Chats')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'bubble.left.and.bubble.right', selected: 'bubble.left.and.bubble.right.fill' }} md="chat" />
+        {unread > 0 ? <NativeTabs.Trigger.Badge>{unread > 99 ? '99+' : String(unread)}</NativeTabs.Trigger.Badge> : null}
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="charts">
         <NativeTabs.Trigger.Label>{t('My charts')}</NativeTabs.Trigger.Label>

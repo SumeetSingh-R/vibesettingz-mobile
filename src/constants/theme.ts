@@ -15,8 +15,8 @@ export const Colors = {
 } as const;
 /** The button gradient and the soft arch gradient. */
 export const Gradients = { button: ['#7a54d6', '#5e3fb8'], arch: ['#e2d2f8', '#fad8cc'] } as const;
-/** Quicksand for headings, Mukta for text (Mukta also carries Hindi). Loaded in the root layout. */
-export const Fonts = { display: 'Quicksand_600SemiBold', text: 'Mukta_400Regular', textMedium: 'Mukta_500Medium', textBold: 'Mukta_700Bold' } as const;
+/** Quicksand for headings, Mukta for text (Mukta also carries Hindi), and a symbols font so sign and planet symbols look the same on every phone. Loaded in the root layout. */
+export const Fonts = { display: 'Quicksand_600SemiBold', text: 'Mukta_400Regular', textMedium: 'Mukta_500Medium', textBold: 'Mukta_700Bold', symbols: 'NotoSansSymbols_500Medium' } as const;
 export const Spacing = { half: 2, one: 4, two: 8, three: 16, four: 24, five: 32, six: 48 } as const;
 export const Radius = { card: 20, sheet: 28, pill: 999 } as const;
 export const MaxContentWidth = 560;

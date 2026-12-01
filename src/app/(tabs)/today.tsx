@@ -2,12 +2,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Body, Card, ErrorText, Heading, Hint, Loading, Screen, Strong, Title } from '@/components/ui';
+import { Body, Button, Card, ErrorText, Heading, Hint, Loading, Notice, Screen, Strong, Title } from '@/components/ui';
 import { Colors, Fonts, Gradients, Radius, Spacing } from '@/constants/theme';
 import { useAccount } from '@/lib/account';
 import { api } from '@/lib/api';
 import { HOUSE_NAMES, deviceTimeZone, todayISO } from '@/lib/format';
 import { useLanguage, useT } from '@/lib/i18n';
+import { useInbox } from '@/lib/inbox';
+import { useNav } from '@/lib/nav';
 import { useSystem } from '@/lib/system';
 
 const TONES = { supportive: 'A supportive day', steady: 'A steady day', demanding: 'A demanding day' } as const;
@@ -90,6 +92,8 @@ export default function Today() {
   const { self, loading } = useAccount();
   const [language] = useLanguage();
   const [system] = useSystem();
+  const nav = useNav();
+  const { fresh } = useInbox();
   const date = todayISO();
   const key = self ? `${self.id}:${date}:${language}:${system}` : '';
   const [state, setState] = useState<{ key: string; data: any; error: string | null }>({ key: '', data: null, error: null });
@@ -107,21 +111,14 @@ export default function Today() {
   const current = state.key === key ? state : { key, data: null, error: null };
 
   if (loading) return <Screen tabs><Loading label={t('Loading your profile…')} /></Screen>;
-  if (!self) {
-    return (
-      <Screen tabs>
-        <Title>{t("Today's vibe")}</Title>
-        <Card>
-          <Body>Your day is read from your own birth chart, and this account has no birth details yet.</Body>
-          <Hint>The screen for adding them is not built in the app yet. Add them once on the website with this account, and your day appears here.</Hint>
-        </Card>
-      </Screen>
-    );
-  }
+  if (!self) return <Screen tabs><Loading label={t('Loading your profile…')} /></Screen>;
   const data = current.data;
   return (
     <Screen tabs>
-      <Hint>{longDate}</Hint>
+      <View style={styles.top}>
+        <Hint>{longDate}</Hint>
+        <Button small kind={fresh > 0 ? 'primary' : 'soft'} label={fresh > 0 ? `${t('Notifications')} · ${fresh}` : t('Notifications')} onPress={() => nav.go('/notifications')} />
+      </View>
       {current.error ? <ErrorText>{t(current.error)}</ErrorText> : null}
       {!data && !current.error ? <Loading label={t('Reading today against your chart…')} /> : null}
       {data ? (
@@ -132,11 +129,14 @@ export default function Today() {
           </LinearGradient>
           <Title>{data.reading.title}</Title>
           <Hint>{t('Read from your own chart, {0}.', [self.name])}</Hint>
+          <Button kind="link" label={t('Open my chart')} onPress={() => nav.go(`/charts/${self.id}`)} />
+          {data.reading.source === 'rules' && (data.reading.language ?? language) !== language ? <Notice>{t('This reading could not be written in your language just now, so it is shown in English.')}</Notice> : null}
           <Body>{data.reading.text}</Body>
           {data.reading.goodFor ? <Card><Hint>{t('Good for')}</Hint><Strong>{data.reading.goodFor}</Strong></Card> : null}
           {data.reading.takeCare ? <Card><Hint>{t('Go gently with')}</Hint><Strong>{data.reading.takeCare}</Strong></Card> : null}
           <Heading style={styles.why}>{t('Why today reads this way')}</Heading>
           <DayFacts day={data.day} />
+          <Button label={t('Ask about your day')} onPress={() => nav.go('/ask')} />
         </>
       ) : null}
     </Screen>
@@ -144,6 +144,7 @@ export default function Today() {
 }
 
 const styles = StyleSheet.create({
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: Spacing.two, flexWrap: 'wrap' },
   arch: { alignSelf: 'flex-start', width: 150, height: 120, borderTopLeftRadius: 75, borderTopRightRadius: 75, borderBottomLeftRadius: Radius.card, borderBottomRightRadius: Radius.card, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: Spacing.three, gap: 6 },
   tag: { backgroundColor: Colors.surface, borderRadius: Radius.pill, paddingHorizontal: 12, paddingVertical: 4 },
   tagText: { fontFamily: Fonts.textBold, fontSize: 13, color: Colors.ink },

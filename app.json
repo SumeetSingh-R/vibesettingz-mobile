@@ -3,7 +3,7 @@
     "name": "vibesettinz",
     "slug": "vibesettingz",
     "owner": "sumeet-group-of-companies",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "vibesettinz",
@@ -36,11 +36,19 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 96
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "vibesettinz uses the photos you choose for your Vibe match profile.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true
+      "reactCompiler": false
     },
     "extra": {
       "eas": {

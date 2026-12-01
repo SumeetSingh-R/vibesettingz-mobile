@@ -4,12 +4,12 @@ import { useAuth } from './auth';
 import { supabase } from './supabase';
 
 /** The signed-in person's own birth details: the one saved chart marked as theirs. */
-export type BirthProfile = { id: string; name: string; birth_date: string; birth_time: string | null; time_unknown: boolean; place_name: string; timezone: string };
+export type BirthProfile = { id: string; name: string; birth_date: string; birth_time: string | null; time_unknown: boolean; place_name: string; latitude: number; longitude: number; timezone: string };
 type Account = { self: BirthProfile | null; loading: boolean; reload: () => Promise<void> };
 const AccountContext = createContext<Account>({ self: null, loading: true, reload: async () => {} });
 export const useAccount = () => useContext(AccountContext);
 
-const COLUMNS = 'id, name, birth_date, birth_time, time_unknown, place_name, timezone';
+const COLUMNS = 'id, name, birth_date, birth_time, time_unknown, place_name, latitude, longitude, timezone';
 
 export function AccountProvider({ children }: { children: ReactNode }) {
   const { session } = useAuth();

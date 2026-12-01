@@ -1,5 +1,3 @@
-import { ComingNext } from '@/components/coming-next';
+import { DiscoverScreen } from '@/screens/discover';
 
-export default function Match() {
-  return <ComingNext title="Vibe match" what="People whose charts fit yours, with a vibe score, your filters, and likes." />;
-}
+export default function Match() { return <DiscoverScreen tabs />; }

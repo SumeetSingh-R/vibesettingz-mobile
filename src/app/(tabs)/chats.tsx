@@ -1,5 +1,3 @@
-import { ComingNext } from '@/components/coming-next';
+import { ChatsScreen } from '@/screens/chats';
 
-export default function Chats() {
-  return <ComingNext title="Chats" what="Conversations with the people you liked who liked you back, arriving live." />;
-}
+export default function Chats() { return <ChatsScreen tabs />; }
