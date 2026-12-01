@@ -79,14 +79,33 @@ npm run typecheck
 Use `npx expo install <package>` to add libraries, so versions match this Expo release (SDK 58).
 `AGENTS.md` carries Expo's own notes for anyone (or any AI assistant) changing this code.
 
-Builds for the stores are made in Expo's cloud (`npx eas-cli build`), so no Mac is needed for iOS. That
-needs an Expo account linked to this project (`npx eas-cli init`), which has not been done.
+## Expo project and builds
+
+The app belongs to the Expo project `@sumeet-group-of-companies/vibesettingz` (`owner` and `slug` in
+`app.json`). One step is left to finish the link, and it needs someone signed in to that Expo
+organisation:
+
+```bash
+npx eas-cli@latest init      # finds the existing project and writes its ID into app.json
+```
+
+Builds are made in Expo's cloud, so no Mac is needed for iOS. `eas.json` has two kinds:
+
+```bash
+npx eas-cli@latest build --profile preview --platform android   # an .apk to install on a phone for testing
+npx eas-cli@latest build --profile production --platform all    # what is sent to the stores
+```
+
+The first build for each platform asks for signing details; let Expo create and keep them. An iOS build
+needs the Apple developer account, an Android store build needs the Google Play one.
 
 ## Decisions still open
 
-- **App identifiers.** `app.json` uses `com.vibesettinz.app` for both stores. This cannot be changed
-  after the first release, so confirm it (or replace it with one under a domain you own) before any
-  store build.
+- **App identifiers.** `com.vibesettinz.app` for both stores, under the product's own domain,
+  `vibesettinz.com`. It cannot be changed after the first release.
+- **Web address.** The app calls the website at `astro-book-app.netlify.app` (`src/lib/config.ts`).
+  Once `vibesettinz.com` serves the website, change that one line, and add the domain's link files so
+  invite links open the app.
 - **Developer accounts.** Apple and Google accounts, personal or company, are not set up.
 - **Licence.** No licence file: the code is private and all rights are reserved.
 

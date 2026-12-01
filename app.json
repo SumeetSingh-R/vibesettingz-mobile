@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "vibesettinz",
-    "slug": "vibesettinz",
+    "slug": "vibesettingz",
+    "owner": "sumeet-group-of-companies",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
