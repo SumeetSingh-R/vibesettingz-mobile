@@ -91,10 +91,9 @@ relative); otherwise the five tabs and everything that opens on top of them.
 2. Apple requires "Sign in with Apple" in any iPhone app that offers Google sign-in. It is not built:
    it needs the Apple developer account. For an App Store release either add it or hide Google on
    iPhone. An Android test build is not affected.
-3. The app talks to the website's backend at `EXPO_PUBLIC_API_URL` (default: the Netlify address). The
-   live website is still the older version, so two things differ until the website is deployed again:
-   Today's vibe is written the Vedic way even for a Western-first member, and the app's own 22 lines
-   are not yet in the translations it serves.
+3. The app talks to the website's backend at `EXPO_PUBLIC_API_URL` (default:
+   `https://vibesettingz.netlify.app`). The Next.js website went live there on 16 December 2026, so
+   Today's vibe reads the Western way for Western-first members and the app's own lines are translated.
 
 ## Testing screens without a phone or real accounts
 
@@ -140,7 +139,7 @@ needs the Apple developer account, an Android store build needs the Google Play 
 
 - **App identifiers.** `com.vibesettinz.app` for both stores, under the product's own domain,
   `vibesettinz.com`. It cannot be changed after the first release.
-- **Web address.** The app calls the website at `astro-book-app.netlify.app` (`src/lib/config.ts`).
+- **Web address.** The app calls the website at `vibesettingz.netlify.app` (`src/lib/config.ts`).
   Once `vibesettinz.com` serves the website, change that one line, and add the domain's link files so
   invite links open the app.
 - **Developer accounts.** Apple and Google accounts, personal or company, are not set up.
