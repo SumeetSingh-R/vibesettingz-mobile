@@ -3,4 +3,4 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '@/shared/config/public.m
 
 export { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY };
 /** The website's address. Its /api answers the app exactly as it answers the website. */
-export const SITE_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'https://vibesettingz.netlify.app').replace(/\/+$/, '');
+export const SITE_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'https://www.vibesettinz.com').replace(/\/+$/, '');
